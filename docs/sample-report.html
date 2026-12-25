@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fpswhy report</title>
+<style>
+:root { color-scheme: light; --page:#f9f9f9; --surface:#fff; --ink:#191919; --ink2:#666; --grid:#e7e7e7;
+  --axis:#c2c2c2; --border:rgba(11,11,11,.1); --s1:#257de0; --s2:#f47230; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page:#0b0b0b; --surface:#191919;
+  --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.1);
+  --s1:#338ced; --s2:#e76624; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:32px 20px 64px; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 24px; color:var(--ink2); font-size:14px; margin-bottom:16px; }
+header strong { color:var(--ink); }
+h1 { font-size:clamp(26px,4vw,38px); line-height:1.15; margin:0 0 8px; text-wrap:balance; }
+h2 { font-size:20px; margin:40px 0 12px; }
+h3 { font-size:17px; margin:0 0 4px; }
+.finding { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px 24px; margin-bottom:12px; }
+.finding p { margin:0; max-width:68ch; }
+.finding ul { margin:4px 0 0; padding-left:20px; max-width:68ch; }
+.finding .try { margin-top:14px; font-weight:600; }
+.finding .badge { display:flex; align-items:center; gap:8px; font-size:14px; color:var(--ink2); margin-bottom:8px; }
+.icon { display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; font-size:12px; font-weight:700; color:#fff; background:#666; }
+.critical .icon { background:#dc3c3d; } .warning .icon { background:#fbb315; color:#0b0b0b; } .good .icon { background:#0aac23; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:0; }
+.tile, figure { background:var(--surface); border:1px solid var(--border); border-radius:12px; }
+.tile { padding:14px 16px; } .tile dt { font-size:14px; color:var(--ink2); } .tile dd { margin:0; font-size:24px; font-weight:600; }
+.charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr)); gap:12px; }
+figure { margin:0; padding:16px; min-width:0; } figure:first-child { grid-column:1/-1; }
+figcaption { font-weight:600; }
+.legend { display:flex; flex-wrap:wrap; gap:16px; margin:4px 0 0; font-size:14px; color:var(--ink2); }
+.key { display:inline-block; width:16px; height:2px; margin-right:6px; vertical-align:middle; }
+.key.s1 { background:var(--s1); } .key.s2 { background:var(--s2); } .key.ref { border-top:2px dashed var(--ink2); height:0; }
+.plot { position:relative; height:220px; margin-top:8px; border-radius:4px; }
+.plot:focus-visible { outline:2px solid var(--s1); outline-offset:4px; }
+.plot svg { display:block; width:100%; height:100%; }
+.plot text { fill:var(--ink2); font-size:12px; font-variant-numeric:tabular-nums; }
+.tip { position:absolute; top:4px; pointer-events:none; background:var(--surface); border:1px solid var(--axis); border-radius:8px; padding:8px 10px; font-size:13px; white-space:nowrap; }
+.tip div { color:var(--ink2); } .tip b { color:var(--ink); }
+details { margin-top:24px; } summary { cursor:pointer; }
+.scroll { overflow:auto; max-height:420px; margin-top:12px; }
+table { border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+th,td { padding:6px 12px; text-align:right; border-bottom:1px solid var(--grid); white-space:nowrap; }
+th { position:sticky; top:0; background:var(--page); }
+footer { margin-top:32px; font-size:14px; color:var(--ink2); max-width:75ch; }
+</style>
+</head>
+<body>
+<main>
+<header><strong>Simulated GPU (example data)</strong><span>2 min 0 s recorded, 120 readings</span></header>
+<section class="finding warning"><p class="badge"><span class="icon" aria-hidden="true">!</span>Limit</p><h1>A low power limit is holding your GPU at 90 W</h1><p>The GPU was held at its power limit in 100% of play time. The limit was 90 W, and the card reports a maximum of 140 W.</p><p class='try'>What to try</p><ul><li>Choose the highest performance profile in your laptop maker&#x27;s app.</li><li>Use the original charger.</li><li>Some laptops cannot reach the reported maximum, so treat it as a ceiling, not a promise.</li></ul></section>
+<h2>Also found</h2><section class="finding good"><p class="badge"><span class="icon" aria-hidden="true">✓</span>Good</p><h3>Your GPU is fully used</h3><p>It was typically 97% busy, so the GPU sets your frame rate.</p><p class='try'>What to try</p><ul><li>For more FPS, lower the resolution or graphics settings, or turn on DLSS.</li></ul></section>
+<h2>Typical values while a game was running</h2>
+<dl class="tiles"><div class='tile'><dt>GPU use</dt><dd>97%</dd></div><div class='tile'><dt>GPU temperature</dt><dd>72 °C</dd></div><div class='tile'><dt>GPU power</dt><dd>88 W</dd></div><div class='tile'><dt>GPU clock</dt><dd>2,101 MHz</dd></div><div class='tile'><dt>Busiest CPU core</dt><dd>57%</dd></div><div class='tile'><dt>Memory use</dt><dd>61%</dd></div></dl>
+<h2>The evidence</h2>
+<div class="charts"><figure><figcaption>How busy the GPU and CPU were</figcaption><p class='legend'><span><i class='key s1'></i>GPU</span><span><i class='key s2'></i>Busiest CPU core</span></p><div class='plot' data-chart='0' tabindex='0' role='group' aria-label='How busy the GPU and CPU were. Use the left and right arrow keys to read values.'></div></figure><figure><figcaption>GPU power</figcaption><div class='plot' data-chart='1' tabindex='0' role='group' aria-label='GPU power. Use the left and right arrow keys to read values.'></div></figure><figure><figcaption>GPU temperature</figcaption><div class='plot' data-chart='2' tabindex='0' role='group' aria-label='GPU temperature. Use the left and right arrow keys to read values.'></div></figure><figure><figcaption>GPU clock speed</figcaption><div class='plot' data-chart='3' tabindex='0' role='group' aria-label='GPU clock speed. Use the left and right arrow keys to read values.'></div></figure><figure><figcaption>Video memory used</figcaption><div class='plot' data-chart='4' tabindex='0' role='group' aria-label='Video memory used. Use the left and right arrow keys to read values.'></div></figure></div>
+<details><summary>Show every reading</summary><div class="scroll" tabindex="0" role="region" aria-label="Every reading"><table><thead><tr><th scope='col'>Seconds</th><th scope='col'>GPU (%)</th><th scope='col'>Busiest CPU core (%)</th><th scope='col'>Power (W)</th><th scope='col'>Typical limit (W)</th><th scope='col'>Temperature (°C)</th><th scope='col'>Clock (MHz)</th><th scope='col'>Used (GB)</th><th scope='col'>Total (GB)</th></tr></thead><tbody><tr><td>1</td><td>95.1</td><td>52.3</td><td>89.3</td><td>90</td><td>72.7</td><td>2,137</td><td>5.44</td><td>8</td></tr><tr><td>2</td><td>94.8</td><td>60.1</td><td>87.1</td><td>90</td><td>72.3</td><td>2,116</td><td>5.5</td><td>8</td></tr><tr><td>3</td><td>94.3</td><td>56</td><td>87.6</td><td>90</td><td>72.1</td><td>2,031</td><td>5.4</td><td>8</td></tr><tr><td>4</td><td>96</td><td>60.2</td><td>86.3</td><td>90</td><td>73</td><td>2,135</td><td>5.53</td><td>8</td></tr><tr><td>5</td><td>96.1</td><td>56.8</td><td>87.5</td><td>90</td><td>72.5</td><td>2,123</td><td>5.4</td><td>8</td></tr><tr><td>6</td><td>95.7</td><td>54.8</td><td>87.3</td><td>90</td><td>73</td><td>2,066</td><td>5.58</td><td>8</td></tr><tr><td>7</td><td>96.2</td><td>57.9</td><td>86.7</td><td>90</td><td>71.5</td><td>2,172</td><td>5.53</td><td>8</td></tr><tr><td>8</td><td>96.5</td><td>59.1</td><td>84.4</td><td>90</td><td>72.1</td><td>2,114</td><td>5.47</td><td>8</td></tr><tr><td>9</td><td>97.7</td><td>61.1</td><td>88.7</td><td>90</td><td>72.2</td><td>2,091</td><td>5.55</td><td>8</td></tr><tr><td>10</td><td>95.5</td><td>53.6</td><td>86.9</td><td>90</td><td>71</td><td>2,108</td><td>5.44</td><td>8</td></tr><tr><td>11</td><td>98.5</td><td>55.4</td><td>87.8</td><td>90</td><td>72.4</td><td>2,114</td><td>5.43</td><td>8</td></tr><tr><td>12</td><td>95.2</td><td>63.2</td><td>87.1</td><td>90</td><td>71.3</td><td>2,093</td><td>5.54</td><td>8</td></tr><tr><td>13</td><td>97.7</td><td>52.3</td><td>89.5</td><td>90</td><td>71.3</td><td>2,139</td><td>5.5</td><td>8</td></tr><tr><td>14</td><td>97.7</td><td>56.6</td><td>87</td><td>90</td><td>70.4</td><td>2,173</td><td>5.53</td><td>8</td></tr><tr><td>15</td><td>96.3</td><td>52.6</td><td>88.3</td><td>90</td><td>72.1</td><td>2,025</td><td>5.49</td><td>8</td></tr><tr><td>16</td><td>98.7</td><td>61.1</td><td>87.2</td><td>90</td><td>73.3</td><td>2,099</td><td>5.56</td><td>8</td></tr><tr><td>17</td><td>97.9</td><td>44</td><td>87.9</td><td>90</td><td>72.9</td><td>2,105</td><td>5.49</td><td>8</td></tr><tr><td>18</td><td>98.3</td><td>59.5</td><td>87.6</td><td>90</td><td>70.8</td><td>2,099</td><td>5.53</td><td>8</td></tr><tr><td>19</td><td>99.7</td><td>59.1</td><td>89.2</td><td>90</td><td>72.9</td><td>2,116</td><td>5.51</td><td>8</td></tr><tr><td>20</td><td>99.7</td><td>56.5</td><td>90.3</td><td>90</td><td>70.4</td><td>2,064</td><td>5.42</td><td>8</td></tr><tr><td>21</td><td>99.6</td><td>56.9</td><td>88.3</td><td>90</td><td>70.4</td><td>2,110</td><td>5.57</td><td>8</td></tr><tr><td>22</td><td>94.6</td><td>55</td><td>88.9</td><td>90</td><td>72</td><td>2,105</td><td>5.57</td><td>8</td></tr><tr><td>23</td><td>96.5</td><td>58.4</td><td>86.4</td><td>90</td><td>71.5</td><td>2,074</td><td>5.4</td><td>8</td></tr><tr><td>24</td><td>100</td><td>58.3</td><td>88.5</td><td>90</td><td>73.5</td><td>2,117</td><td>5.44</td><td>8</td></tr><tr><td>25</td><td>98.7</td><td>59.1</td><td>86.2</td><td>90</td><td>71</td><td>2,110</td><td>5.5</td><td>8</td></tr><tr><td>26</td><td>95.7</td><td>57</td><td>88.3</td><td>90</td><td>73.1</td><td>2,094</td><td>5.47</td><td>8</td></tr><tr><td>27</td><td>94.7</td><td>58.5</td><td>88.6</td><td>90</td><td>71.2</td><td>2,194</td><td>5.49</td><td>8</td></tr><tr><td>28</td><td>95.1</td><td>65.9</td><td>88.5</td><td>90</td><td>71.8</td><td>2,029</td><td>5.47</td><td>8</td></tr><tr><td>29</td><td>99</td><td>52.4</td><td>88.8</td><td>90</td><td>72.4</td><td>2,069</td><td>5.47</td><td>8</td></tr><tr><td>30</td><td>96.1</td><td>54.6</td><td>87.6</td><td>90</td><td>71.2</td><td>2,146</td><td>5.52</td><td>8</td></tr><tr><td>31</td><td>94.6</td><td>50.3</td><td>88.4</td><td>90</td><td>73.1</td><td>2,135</td><td>5.48</td><td>8</td></tr><tr><td>32</td><td>97.1</td><td>57.6</td><td>86.4</td><td>90</td><td>72.5</td><td>2,090</td><td>5.47</td><td>8</td></tr><tr><td>33</td><td>95.8</td><td>54.7</td><td>86.9</td><td>90</td><td>71.8</td><td>2,150</td><td>5.56</td><td>8</td></tr><tr><td>34</td><td>98.2</td><td>61.9</td><td>88.6</td><td>90</td><td>72.3</td><td>2,129</td><td>5.46</td><td>8</td></tr><tr><td>35</td><td>95.9</td><td>60.5</td><td>87.2</td><td>90</td><td>70.9</td><td>2,057</td><td>5.43</td><td>8</td></tr><tr><td>36</td><td>95.4</td><td>61.5</td><td>88.6</td><td>90</td><td>71.3</td><td>2,072</td><td>5.53</td><td>8</td></tr><tr><td>37</td><td>97.8</td><td>53.4</td><td>89.1</td><td>90</td><td>72.5</td><td>2,068</td><td>5.51</td><td>8</td></tr><tr><td>38</td><td>99.4</td><td>55.7</td><td>90.7</td><td>90</td><td>71.4</td><td>2,106</td><td>5.36</td><td>8</td></tr><tr><td>39</td><td>99.2</td><td>61.4</td><td>88</td><td>90</td><td>71.7</td><td>2,120</td><td>5.5</td><td>8</td></tr><tr><td>40</td><td>94.5</td><td>59.9</td><td>86.8</td><td>90</td><td>70.7</td><td>2,116</td><td>5.5</td><td>8</td></tr><tr><td>41</td><td>94.9</td><td>58.5</td><td>85.7</td><td>90</td><td>72.3</td><td>2,107</td><td>5.47</td><td>8</td></tr><tr><td>42</td><td>99.2</td><td>57.3</td><td>90.9</td><td>90</td><td>73.9</td><td>2,156</td><td>5.5</td><td>8</td></tr><tr><td>43</td><td>97.9</td><td>51.4</td><td>90</td><td>90</td><td>72</td><td>2,101</td><td>5.47</td><td>8</td></tr><tr><td>44</td><td>98.1</td><td>55.3</td><td>88.7</td><td>90</td><td>72.8</td><td>2,137</td><td>5.37</td><td>8</td></tr><tr><td>45</td><td>95.1</td><td>64.1</td><td>88.5</td><td>90</td><td>72.3</td><td>2,091</td><td>5.45</td><td>8</td></tr><tr><td>46</td><td>96.7</td><td>56</td><td>91.2</td><td>90</td><td>72.4</td><td>2,111</td><td>5.41</td><td>8</td></tr><tr><td>47</td><td>95.7</td><td>60.8</td><td>87.9</td><td>90</td><td>72</td><td>2,092</td><td>5.57</td><td>8</td></tr><tr><td>48</td><td>98.9</td><td>60.5</td><td>88.6</td><td>90</td><td>71.1</td><td>2,050</td><td>5.47</td><td>8</td></tr><tr><td>49</td><td>96.6</td><td>60.1</td><td>86.8</td><td>90</td><td>69.8</td><td>2,059</td><td>5.48</td><td>8</td></tr><tr><td>50</td><td>96</td><td>52.7</td><td>85.1</td><td>90</td><td>73</td><td>2,122</td><td>5.45</td><td>8</td></tr><tr><td>51</td><td>97.2</td><td>60.8</td><td>86</td><td>90</td><td>70.2</td><td>2,105</td><td>5.4</td><td>8</td></tr><tr><td>52</td><td>93.6</td><td>61.2</td><td>87.7</td><td>90</td><td>71.6</td><td>2,099</td><td>5.38</td><td>8</td></tr><tr><td>53</td><td>98.2</td><td>62.8</td><td>89.7</td><td>90</td><td>70.6</td><td>2,082</td><td>5.52</td><td>8</td></tr><tr><td>54</td><td>99.9</td><td>62</td><td>88.3</td><td>90</td><td>72.2</td><td>2,047</td><td>5.45</td><td>8</td></tr><tr><td>55</td><td>93.8</td><td>54.2</td><td>90.6</td><td>90</td><td>71.7</td><td>2,082</td><td>5.42</td><td>8</td></tr><tr><td>56</td><td>99.4</td><td>53.3</td><td>90.2</td><td>90</td><td>71.3</td><td>2,152</td><td>5.34</td><td>8</td></tr><tr><td>57</td><td>98.8</td><td>59</td><td>89.7</td><td>90</td><td>73.1</td><td>2,128</td><td>5.5</td><td>8</td></tr><tr><td>58</td><td>97.7</td><td>58.6</td><td>87.7</td><td>90</td><td>72.4</td><td>2,082</td><td>5.41</td><td>8</td></tr><tr><td>59</td><td>94</td><td>60</td><td>89.1</td><td>90</td><td>72</td><td>2,091</td><td>5.5</td><td>8</td></tr><tr><td>60</td><td>98.1</td><td>54.6</td><td>86.2</td><td>90</td><td>71.7</td><td>2,084</td><td>5.53</td><td>8</td></tr><tr><td>61</td><td>93.3</td><td>55.2</td><td>89.9</td><td>90</td><td>70.5</td><td>2,126</td><td>5.41</td><td>8</td></tr><tr><td>62</td><td>97.4</td><td>54</td><td>87.7</td><td>90</td><td>73</td><td>2,101</td><td>5.37</td><td>8</td></tr><tr><td>63</td><td>96.6</td><td>61.7</td><td>90.4</td><td>90</td><td>70.8</td><td>2,118</td><td>5.47</td><td>8</td></tr><tr><td>64</td><td>99.3</td><td>61.2</td><td>86.3</td><td>90</td><td>71.4</td><td>2,120</td><td>5.49</td><td>8</td></tr><tr><td>65</td><td>98.3</td><td>63.4</td><td>88.5</td><td>90</td><td>72.7</td><td>2,069</td><td>5.39</td><td>8</td></tr><tr><td>66</td><td>96</td><td>54.2</td><td>85.3</td><td>90</td><td>72.8</td><td>2,091</td><td>5.44</td><td>8</td></tr><tr><td>67</td><td>99.6</td><td>66.1</td><td>88.1</td><td>90</td><td>70.4</td><td>2,095</td><td>5.5</td><td>8</td></tr><tr><td>68</td><td>95.7</td><td>54.4</td><td>88.1</td><td>90</td><td>72.2</td><td>2,051</td><td>5.47</td><td>8</td></tr><tr><td>69</td><td>96</td><td>54</td><td>88.1</td><td>90</td><td>72.6</td><td>2,085</td><td>5.55</td><td>8</td></tr><tr><td>70</td><td>94.4</td><td>55</td><td>88.2</td><td>90</td><td>72.3</td><td>2,070</td><td>5.46</td><td>8</td></tr><tr><td>71</td><td>98.8</td><td>55.2</td><td>90.4</td><td>90</td><td>72.6</td><td>2,105</td><td>5.46</td><td>8</td></tr><tr><td>72</td><td>96.5</td><td>56.6</td><td>86.6</td><td>90</td><td>72</td><td>2,122</td><td>5.42</td><td>8</td></tr><tr><td>73</td><td>96.8</td><td>62</td><td>87.5</td><td>90</td><td>71.5</td><td>2,059</td><td>5.38</td><td>8</td></tr><tr><td>74</td><td>94.6</td><td>61.1</td><td>88.7</td><td>90</td><td>73</td><td>2,120</td><td>5.51</td><td>8</td></tr><tr><td>75</td><td>95.2</td><td>61.1</td><td>87.3</td><td>90</td><td>71.1</td><td>2,072</td><td>5.37</td><td>8</td></tr><tr><td>76</td><td>93</td><td>60.1</td><td>88.1</td><td>90</td><td>71.9</td><td>2,130</td><td>5.55</td><td>8</td></tr><tr><td>77</td><td>95.6</td><td>57.1</td><td>85.3</td><td>90</td><td>71.6</td><td>2,049</td><td>5.52</td><td>8</td></tr><tr><td>78</td><td>100</td><td>54.1</td><td>87.5</td><td>90</td><td>72.5</td><td>2,134</td><td>5.47</td><td>8</td></tr><tr><td>79</td><td>95</td><td>57.5</td><td>88.2</td><td>90</td><td>70.9</td><td>2,111</td><td>5.47</td><td>8</td></tr><tr><td>80</td><td>97</td><td>57.3</td><td>86.9</td><td>90</td><td>69.1</td><td>2,178</td><td>5.52</td><td>8</td></tr><tr><td>81</td><td>95.6</td><td>55</td><td>88</td><td>90</td><td>71.9</td><td>2,099</td><td>5.47</td><td>8</td></tr><tr><td>82</td><td>92.4</td><td>58.2</td><td>87.5</td><td>90</td><td>70.9</td><td>2,098</td><td>5.47</td><td>8</td></tr><tr><td>83</td><td>97.8</td><td>55.4</td><td>89.6</td><td>90</td><td>74.1</td><td>2,050</td><td>5.55</td><td>8</td></tr><tr><td>84</td><td>97.3</td><td>56.6</td><td>86.5</td><td>90</td><td>72.7</td><td>2,181</td><td>5.48</td><td>8</td></tr><tr><td>85</td><td>97.4</td><td>52.5</td><td>90.2</td><td>90</td><td>74.5</td><td>2,122</td><td>5.54</td><td>8</td></tr><tr><td>86</td><td>97</td><td>60.9</td><td>90.7</td><td>90</td><td>71.4</td><td>2,084</td><td>5.52</td><td>8</td></tr><tr><td>87</td><td>96.7</td><td>54.7</td><td>88</td><td>90</td><td>71.4</td><td>2,080</td><td>5.48</td><td>8</td></tr><tr><td>88</td><td>96.8</td><td>49.4</td><td>86.7</td><td>90</td><td>74.3</td><td>2,061</td><td>5.44</td><td>8</td></tr><tr><td>89</td><td>99.3</td><td>54.1</td><td>88.9</td><td>90</td><td>70.7</td><td>2,144</td><td>5.54</td><td>8</td></tr><tr><td>90</td><td>100</td><td>57.1</td><td>90.1</td><td>90</td><td>73.9</td><td>2,045</td><td>5.5</td><td>8</td></tr><tr><td>91</td><td>96.5</td><td>63.8</td><td>87.8</td><td>90</td><td>71</td><td>2,083</td><td>5.41</td><td>8</td></tr><tr><td>92</td><td>100</td><td>61.8</td><td>85.6</td><td>90</td><td>72.2</td><td>2,098</td><td>5.4</td><td>8</td></tr><tr><td>93</td><td>98.2</td><td>56.6</td><td>88.5</td><td>90</td><td>74.8</td><td>2,109</td><td>5.43</td><td>8</td></tr><tr><td>94</td><td>94.8</td><td>57</td><td>85.9</td><td>90</td><td>70.5</td><td>2,126</td><td>5.46</td><td>8</td></tr><tr><td>95</td><td>97.3</td><td>55.6</td><td>85.2</td><td>90</td><td>73.4</td><td>2,088</td><td>5.42</td><td>8</td></tr><tr><td>96</td><td>97.7</td><td>52.2</td><td>87</td><td>90</td><td>71.6</td><td>2,121</td><td>5.4</td><td>8</td></tr><tr><td>97</td><td>99.4</td><td>59.5</td><td>89.6</td><td>90</td><td>71.5</td><td>2,090</td><td>5.52</td><td>8</td></tr><tr><td>98</td><td>94.3</td><td>49.7</td><td>87.6</td><td>90</td><td>72</td><td>2,122</td><td>5.62</td><td>8</td></tr><tr><td>99</td><td>99.3</td><td>59.4</td><td>87.4</td><td>90</td><td>70.8</td><td>2,057</td><td>5.4</td><td>8</td></tr><tr><td>100</td><td>95.2</td><td>52.5</td><td>89.2</td><td>90</td><td>72.6</td><td>2,086</td><td>5.59</td><td>8</td></tr><tr><td>101</td><td>98.6</td><td>63.9</td><td>89.4</td><td>90</td><td>72.8</td><td>2,180</td><td>5.32</td><td>8</td></tr><tr><td>102</td><td>98.8</td><td>56.1</td><td>87.2</td><td>90</td><td>71.4</td><td>2,082</td><td>5.44</td><td>8</td></tr><tr><td>103</td><td>94.3</td><td>62.5</td><td>85.5</td><td>90</td><td>71.2</td><td>2,122</td><td>5.5</td><td>8</td></tr><tr><td>104</td><td>99.1</td><td>52.7</td><td>88.9</td><td>90</td><td>72.8</td><td>2,054</td><td>5.38</td><td>8</td></tr><tr><td>105</td><td>92.1</td><td>59.1</td><td>88.1</td><td>90</td><td>71.3</td><td>2,064</td><td>5.47</td><td>8</td></tr><tr><td>106</td><td>93</td><td>57.7</td><td>87.7</td><td>90</td><td>73.7</td><td>2,072</td><td>5.57</td><td>8</td></tr><tr><td>107</td><td>93.6</td><td>52</td><td>87.5</td><td>90</td><td>70.9</td><td>2,067</td><td>5.41</td><td>8</td></tr><tr><td>108</td><td>94.8</td><td>55.5</td><td>89.5</td><td>90</td><td>72.2</td><td>2,140</td><td>5.46</td><td>8</td></tr><tr><td>109</td><td>99.2</td><td>59.4</td><td>88.1</td><td>90</td><td>72</td><td>2,136</td><td>5.33</td><td>8</td></tr><tr><td>110</td><td>96.4</td><td>57.1</td><td>89.2</td><td>90</td><td>71.6</td><td>2,091</td><td>5.46</td><td>8</td></tr><tr><td>111</td><td>94.4</td><td>59.1</td><td>87.4</td><td>90</td><td>72.9</td><td>2,107</td><td>5.45</td><td>8</td></tr><tr><td>112</td><td>97.9</td><td>61.2</td><td>89.4</td><td>90</td><td>72.5</td><td>2,125</td><td>5.43</td><td>8</td></tr><tr><td>113</td><td>99</td><td>62.1</td><td>86.6</td><td>90</td><td>71.6</td><td>2,062</td><td>5.43</td><td>8</td></tr><tr><td>114</td><td>97.3</td><td>52.3</td><td>86.8</td><td>90</td><td>72</td><td>2,056</td><td>5.48</td><td>8</td></tr><tr><td>115</td><td>97.8</td><td>53.4</td><td>85.8</td><td>90</td><td>71.5</td><td>2,122</td><td>5.49</td><td>8</td></tr><tr><td>116</td><td>94.6</td><td>63</td><td>87.5</td><td>90</td><td>71.3</td><td>2,143</td><td>5.53</td><td>8</td></tr><tr><td>117</td><td>99.6</td><td>60.1</td><td>88.4</td><td>90</td><td>70.7</td><td>2,089</td><td>5.49</td><td>8</td></tr><tr><td>118</td><td>96.5</td><td>61</td><td>85.4</td><td>90</td><td>70.2</td><td>2,117</td><td>5.44</td><td>8</td></tr><tr><td>119</td><td>97</td><td>60.4</td><td>87.6</td><td>90</td><td>70.5</td><td>2,130</td><td>5.43</td><td>8</td></tr><tr><td>120</td><td>96</td><td>48.6</td><td>91</td><td>90</td><td>70.8</td><td>2,075</td><td>5.53</td><td>8</td></tr></tbody></table></div></details>
+<footer>fpswhy reads hardware sensors only. It does not measure FPS, and its findings are likely
+explanations rather than proof. Change one thing at a time, then record again.</footer>
+</main>
+<script id="data" type="application/json">{"seconds": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0, 18.0, 19.0, 20.0, 21.0, 22.0, 23.0, 24.0, 25.0, 26.0, 27.0, 28.0, 29.0, 30.0, 31.0, 32.0, 33.0, 34.0, 35.0, 36.0, 37.0, 38.0, 39.0, 40.0, 41.0, 42.0, 43.0, 44.0, 45.0, 46.0, 47.0, 48.0, 49.0, 50.0, 51.0, 52.0, 53.0, 54.0, 55.0, 56.0, 57.0, 58.0, 59.0, 60.0, 61.0, 62.0, 63.0, 64.0, 65.0, 66.0, 67.0, 68.0, 69.0, 70.0, 71.0, 72.0, 73.0, 74.0, 75.0, 76.0, 77.0, 78.0, 79.0, 80.0, 81.0, 82.0, 83.0, 84.0, 85.0, 86.0, 87.0, 88.0, 89.0, 90.0, 91.0, 92.0, 93.0, 94.0, 95.0, 96.0, 97.0, 98.0, 99.0, 100.0, 101.0, 102.0, 103.0, 104.0, 105.0, 106.0, 107.0, 108.0, 109.0, 110.0, 111.0, 112.0, 113.0, 114.0, 115.0, 116.0, 117.0, 118.0, 119.0, 120.0], "charts": [{"title": "How busy the GPU and CPU were", "unit": "%", "max": 100, "series": [{"name": "GPU", "values": [95.1, 94.8, 94.3, 96.0, 96.1, 95.7, 96.2, 96.5, 97.7, 95.5, 98.5, 95.2, 97.7, 97.7, 96.3, 98.7, 97.9, 98.3, 99.7, 99.7, 99.6, 94.6, 96.5, 100.0, 98.7, 95.7, 94.7, 95.1, 99.0, 96.1, 94.6, 97.1, 95.8, 98.2, 95.9, 95.4, 97.8, 99.4, 99.2, 94.5, 94.9, 99.2, 97.9, 98.1, 95.1, 96.7, 95.7, 98.9, 96.6, 96.0, 97.2, 93.6, 98.2, 99.9, 93.8, 99.4, 98.8, 97.7, 94.0, 98.1, 93.3, 97.4, 96.6, 99.3, 98.3, 96.0, 99.6, 95.7, 96.0, 94.4, 98.8, 96.5, 96.8, 94.6, 95.2, 93.0, 95.6, 100.0, 95.0, 97.0, 95.6, 92.4, 97.8, 97.3, 97.4, 97.0, 96.7, 96.8, 99.3, 100.0, 96.5, 100.0, 98.2, 94.8, 97.3, 97.7, 99.4, 94.3, 99.3, 95.2, 98.6, 98.8, 94.3, 99.1, 92.1, 93.0, 93.6, 94.8, 99.2, 96.4, 94.4, 97.9, 99.0, 97.3, 97.8, 94.6, 99.6, 96.5, 97.0, 96.0]}, {"name": "Busiest CPU core", "values": [52.3, 60.1, 56.0, 60.2, 56.8, 54.8, 57.9, 59.1, 61.1, 53.6, 55.4, 63.2, 52.3, 56.6, 52.6, 61.1, 44.0, 59.5, 59.1, 56.5, 56.9, 55.0, 58.4, 58.3, 59.1, 57.0, 58.5, 65.9, 52.4, 54.6, 50.3, 57.6, 54.7, 61.9, 60.5, 61.5, 53.4, 55.7, 61.4, 59.9, 58.5, 57.3, 51.4, 55.3, 64.1, 56.0, 60.8, 60.5, 60.1, 52.7, 60.8, 61.2, 62.8, 62.0, 54.2, 53.3, 59.0, 58.6, 60.0, 54.6, 55.2, 54.0, 61.7, 61.2, 63.4, 54.2, 66.1, 54.4, 54.0, 55.0, 55.2, 56.6, 62.0, 61.1, 61.1, 60.1, 57.1, 54.1, 57.5, 57.3, 55.0, 58.2, 55.4, 56.6, 52.5, 60.9, 54.7, 49.4, 54.1, 57.1, 63.8, 61.8, 56.6, 57.0, 55.6, 52.2, 59.5, 49.7, 59.4, 52.5, 63.9, 56.1, 62.5, 52.7, 59.1, 57.7, 52.0, 55.5, 59.4, 57.1, 59.1, 61.2, 62.1, 52.3, 53.4, 63.0, 60.1, 61.0, 60.4, 48.6]}]}, {"title": "GPU power", "unit": " W", "series": [{"name": "Power", "values": [89.3, 87.1, 87.6, 86.3, 87.5, 87.3, 86.7, 84.4, 88.7, 86.9, 87.8, 87.1, 89.5, 87.0, 88.3, 87.2, 87.9, 87.6, 89.2, 90.3, 88.3, 88.9, 86.4, 88.5, 86.2, 88.3, 88.6, 88.5, 88.8, 87.6, 88.4, 86.4, 86.9, 88.6, 87.2, 88.6, 89.1, 90.7, 88.0, 86.8, 85.7, 90.9, 90.0, 88.7, 88.5, 91.2, 87.9, 88.6, 86.8, 85.1, 86.0, 87.7, 89.7, 88.3, 90.6, 90.2, 89.7, 87.7, 89.1, 86.2, 89.9, 87.7, 90.4, 86.3, 88.5, 85.3, 88.1, 88.1, 88.1, 88.2, 90.4, 86.6, 87.5, 88.7, 87.3, 88.1, 85.3, 87.5, 88.2, 86.9, 88.0, 87.5, 89.6, 86.5, 90.2, 90.7, 88.0, 86.7, 88.9, 90.1, 87.8, 85.6, 88.5, 85.9, 85.2, 87.0, 89.6, 87.6, 87.4, 89.2, 89.4, 87.2, 85.5, 88.9, 88.1, 87.7, 87.5, 89.5, 88.1, 89.2, 87.4, 89.4, 86.6, 86.8, 85.8, 87.5, 88.4, 85.4, 87.6, 91.0]}], "reference": {"name": "Typical limit", "value": 90.0}}, {"title": "GPU temperature", "unit": " \u00b0C", "series": [{"name": "Temperature", "values": [72.7, 72.3, 72.1, 73.0, 72.5, 73.0, 71.5, 72.1, 72.2, 71.0, 72.4, 71.3, 71.3, 70.4, 72.1, 73.3, 72.9, 70.8, 72.9, 70.4, 70.4, 72.0, 71.5, 73.5, 71.0, 73.1, 71.2, 71.8, 72.4, 71.2, 73.1, 72.5, 71.8, 72.3, 70.9, 71.3, 72.5, 71.4, 71.7, 70.7, 72.3, 73.9, 72.0, 72.8, 72.3, 72.4, 72.0, 71.1, 69.8, 73.0, 70.2, 71.6, 70.6, 72.2, 71.7, 71.3, 73.1, 72.4, 72.0, 71.7, 70.5, 73.0, 70.8, 71.4, 72.7, 72.8, 70.4, 72.2, 72.6, 72.3, 72.6, 72.0, 71.5, 73.0, 71.1, 71.9, 71.6, 72.5, 70.9, 69.1, 71.9, 70.9, 74.1, 72.7, 74.5, 71.4, 71.4, 74.3, 70.7, 73.9, 71.0, 72.2, 74.8, 70.5, 73.4, 71.6, 71.5, 72.0, 70.8, 72.6, 72.8, 71.4, 71.2, 72.8, 71.3, 73.7, 70.9, 72.2, 72.0, 71.6, 72.9, 72.5, 71.6, 72.0, 71.5, 71.3, 70.7, 70.2, 70.5, 70.8]}]}, {"title": "GPU clock speed", "unit": " MHz", "series": [{"name": "Clock", "values": [2137.0, 2116.5, 2031.1, 2134.9, 2122.6, 2066.5, 2172.1, 2113.6, 2091.4, 2107.5, 2113.7, 2092.7, 2139.3, 2173.0, 2024.8, 2098.6, 2104.6, 2098.6, 2115.7, 2064.2, 2110.1, 2105.2, 2074.1, 2116.6, 2110.1, 2093.7, 2194.1, 2028.9, 2069.1, 2145.8, 2135.1, 2089.8, 2149.9, 2129.0, 2056.8, 2072.3, 2067.5, 2106.1, 2119.5, 2116.1, 2106.9, 2155.7, 2101.4, 2137.1, 2090.6, 2111.1, 2091.9, 2049.5, 2058.6, 2121.6, 2105.0, 2098.7, 2082.1, 2047.4, 2082.3, 2152.1, 2128.4, 2082.5, 2091.0, 2084.1, 2126.3, 2100.6, 2118.5, 2120.4, 2068.9, 2091.1, 2094.9, 2051.4, 2084.9, 2069.7, 2105.0, 2122.1, 2058.6, 2119.9, 2071.9, 2130.2, 2049.3, 2134.2, 2110.8, 2177.8, 2099.1, 2097.6, 2049.5, 2181.3, 2122.3, 2084.1, 2080.0, 2061.0, 2144.0, 2045.3, 2083.2, 2098.3, 2109.2, 2125.7, 2088.1, 2120.7, 2089.6, 2121.8, 2056.7, 2086.2, 2180.0, 2082.1, 2122.4, 2054.5, 2063.5, 2072.1, 2066.8, 2139.5, 2136.0, 2091.3, 2106.7, 2124.7, 2062.2, 2055.6, 2121.7, 2143.1, 2088.7, 2117.2, 2130.3, 2074.6]}]}, {"title": "Video memory used", "unit": " GB", "series": [{"name": "Used", "values": [5.44, 5.5, 5.4, 5.53, 5.4, 5.58, 5.53, 5.47, 5.55, 5.44, 5.43, 5.54, 5.5, 5.53, 5.49, 5.56, 5.49, 5.53, 5.51, 5.42, 5.57, 5.57, 5.4, 5.44, 5.5, 5.47, 5.49, 5.47, 5.47, 5.52, 5.48, 5.47, 5.56, 5.46, 5.43, 5.53, 5.51, 5.36, 5.5, 5.5, 5.47, 5.5, 5.47, 5.37, 5.45, 5.41, 5.57, 5.47, 5.48, 5.45, 5.4, 5.38, 5.52, 5.45, 5.42, 5.34, 5.5, 5.41, 5.5, 5.53, 5.41, 5.37, 5.47, 5.49, 5.39, 5.44, 5.5, 5.47, 5.55, 5.46, 5.46, 5.42, 5.38, 5.51, 5.37, 5.55, 5.52, 5.47, 5.47, 5.52, 5.47, 5.47, 5.55, 5.48, 5.54, 5.52, 5.48, 5.44, 5.54, 5.5, 5.41, 5.4, 5.43, 5.46, 5.42, 5.4, 5.52, 5.62, 5.4, 5.59, 5.32, 5.44, 5.5, 5.38, 5.47, 5.57, 5.41, 5.46, 5.33, 5.46, 5.45, 5.43, 5.43, 5.48, 5.49, 5.53, 5.49, 5.44, 5.43, 5.53]}], "reference": {"name": "Total", "value": 8.0}}]}</script>
+<script>
+"use strict";
+const { seconds, charts } = JSON.parse(document.getElementById("data").textContent);
+const NS = "http://www.w3.org/2000/svg";
+const PAD = { left: 48, right: 12, top: 18, bottom: 24 };
+
+function add(parent, name, attributes, text) {
+  const node = document.createElementNS(NS, name);
+  for (const key in attributes) node.setAttribute(key, attributes[key]);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+function niceStep(range, count) {
+  const raw = range / count, power = 10 ** Math.floor(Math.log10(raw));
+  return [1, 2, 2.5, 5, 10].map(m => m * power).find(step => step >= raw);
+}
+const show = value => value.toLocaleString("en", { maximumFractionDigits: 1 });
+
+function draw(plot) {
+  const chart = charts[plot.dataset.chart], ref = chart.reference;
+  const width = plot.clientWidth, height = plot.clientHeight;
+  if (!width) return;
+  plot.replaceChildren();
+  const values = chart.series.flatMap(s => s.values).filter(v => v !== null);
+  if (ref) values.push(ref.value);
+  const step = niceStep(chart.max || Math.max(...values, 1) * 1.05, 4);
+  const top = chart.max || Math.ceil(Math.max(...values, 1) * 1.05 / step) * step;
+  const end = seconds[seconds.length - 1], start = Math.min(seconds[0], end);
+  const x = t => PAD.left + (end > start ? (t - start) / (end - start) : 0.5) * (width - PAD.left - PAD.right);
+  const y = v => height - PAD.bottom - v / top * (height - PAD.top - PAD.bottom);
+  const svg = add(plot, "svg", { "aria-hidden": "true" });
+
+  for (let v = 0; v <= top + step / 1000; v += step) {
+    add(svg, "line", { x1: PAD.left, x2: width - PAD.right, y1: y(v), y2: y(v), stroke: v ? "var(--grid)" : "var(--axis)" });
+    add(svg, "text", { x: PAD.left - 8, y: y(v) + 4, "text-anchor": "end" }, show(v));
+  }
+  const timeStep = Math.max(1, niceStep(Math.max(end - start, 1), Math.max(2, width / 110)));
+  for (let t = Math.ceil(start / timeStep) * timeStep; t <= end; t += timeStep)
+    add(svg, "text", { x: x(t), y: height - 6, "text-anchor": x(t) > width - 30 ? "end" : "middle" }, show(t) + " s");
+  if (ref) {
+    add(svg, "line", { x1: PAD.left, x2: width - PAD.right, y1: y(ref.value), y2: y(ref.value), stroke: "var(--ink2)", "stroke-width": 1.5, "stroke-dasharray": "6 4" });
+    add(svg, "text", { x: width - PAD.right, y: y(ref.value) - 5, "text-anchor": "end" }, `${ref.name} ${show(ref.value)}${chart.unit}`);
+  }
+  chart.series.forEach((series, i) => {
+    let path = "", pen = "M";
+    series.values.forEach((v, n) => {
+      if (v === null) { pen = "M"; return; }
+      path += `${pen}${x(seconds[n]).toFixed(1)},${y(v).toFixed(1)}`;
+      pen = "L";
+    });
+    add(svg, "path", { d: path, fill: "none", stroke: `var(--s${i + 1})`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" });
+  });
+
+  const hover = add(svg, "g", { visibility: "hidden" });
+  const hair = add(hover, "line", { y1: PAD.top, y2: height - PAD.bottom, stroke: "var(--axis)" });
+  const dots = chart.series.map((_, i) => add(hover, "circle", { r: 4, fill: `var(--s${i + 1})`, stroke: "var(--surface)", "stroke-width": 2 }));
+  const tip = document.createElement("div");
+  tip.className = "tip"; tip.hidden = true; tip.setAttribute("role", "status");
+  plot.append(tip);
+
+  function row(key, value, name) {
+    const line = document.createElement("div"), mark = document.createElement("i"), strong = document.createElement("b");
+    mark.className = "key " + key;
+    strong.textContent = value === null ? "Not reported" : show(value) + chart.unit;
+    line.append(mark, strong, " " + name);
+    return line;
+  }
+  function select(n) {
+    plot.selected = n;
+    const px = x(seconds[n]);
+    hair.setAttribute("x1", px); hair.setAttribute("x2", px);
+    const time = document.createElement("div");
+    time.textContent = show(seconds[n]) + " s";
+    tip.replaceChildren(time);
+    chart.series.forEach((series, i) => {
+      const v = series.values[n];
+      dots[i].setAttribute("visibility", v === null ? "hidden" : "inherit");
+      if (v !== null) { dots[i].setAttribute("cx", px); dots[i].setAttribute("cy", y(v)); }
+      tip.append(row("s" + (i + 1), v, series.name));
+    });
+    if (ref) tip.append(row("ref", ref.value, ref.name));
+    hover.setAttribute("visibility", "visible");
+    tip.hidden = false;
+    tip.style.left = Math.max(0, px + 12 + tip.offsetWidth > width ? px - 12 - tip.offsetWidth : px + 12) + "px";
+  }
+  function clear() { hover.setAttribute("visibility", "hidden"); tip.hidden = true; }
+
+  plot.onpointermove = event => {
+    const px = event.clientX - plot.getBoundingClientRect().left;
+    let best = 0;
+    seconds.forEach((t, n) => { if (Math.abs(x(t) - px) < Math.abs(x(seconds[best]) - px)) best = n; });
+    select(best);
+  };
+  plot.onpointerleave = clear;
+  plot.onblur = clear;
+  plot.onfocus = () => { if (plot.matches(":focus-visible")) select(plot.selected || 0); };
+  plot.onkeydown = event => {
+    const move = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!move) return;
+    event.preventDefault();
+    select(Math.min(seconds.length - 1, Math.max(0, (plot.selected || 0) + move)));
+  };
+}
+const resize = new ResizeObserver(entries => entries.forEach(entry => draw(entry.target)));
+document.querySelectorAll(".plot").forEach(plot => resize.observe(plot));
+</script>
+</body>
+</html>

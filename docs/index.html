@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fpswhy: find out what is holding back your frame rate</title>
+<meta name="description" content="Records your hardware while you play, then explains in plain English what limited performance.">
+<meta property="og:title" content="fpswhy">
+<meta property="og:description" content="Find out what is holding back your frame rate, with evidence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Cpath d='M6 10h8l5 11h7' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root { color-scheme:light; --page:#eef1f4; --surface:#fff; --ink:#14181d; --ink2:#56606b; --line:#d3d9df; --grid:#e6eaee; --s1:#257de0; --s2:#f47230; --code:#14181d; --codeink:#e9eef3; --link:#1b64be; }
+@media (prefers-color-scheme:dark) { :root { color-scheme:dark; --page:#0e1114; --surface:#191919; --ink:#eceff2; --ink2:#9ba5af; --line:#333a41; --grid:#2a2f34; --s1:#338ced; --s2:#e76624; --code:#1d2126; --codeink:#e9eef3; --link:#6aabf1; } }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+body { margin:0; background:var(--page); color:var(--ink); font:17px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+a { color:var(--link); text-underline-offset:3px; }
+a:focus-visible, .plot:focus-visible, pre:focus-visible, button:focus-visible { outline:3px solid var(--s1); outline-offset:3px; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; font-size:16px; }
+nav b { font-size:19px; letter-spacing:-.02em; } nav span { display:flex; gap:24px; }
+h1, h2 { font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif; font-weight:700; letter-spacing:-.03em; text-wrap:balance; margin:0; }
+h1 { font-size:clamp(42px,7.4vw,88px); line-height:1; max-width:12ch; }
+h2 { font-size:clamp(28px,3.6vw,42px); line-height:1.1; }
+p { max-width:62ch; margin:0; }
+.hero { padding:48px 0 56px; }
+.hero .lead { font-size:clamp(18px,2vw,21px); color:var(--ink2); margin:24px 0 28px; max-width:52ch; }
+.actions { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; }
+.button { display:inline-block; background:var(--ink); color:var(--page); font-weight:600; text-decoration:none; padding:12px 22px; border-radius:8px; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:28px; }
+.panel h2 { font-size:clamp(24px,2.8vw,32px); }
+.panel > p { color:var(--ink2); margin-top:8px; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 28px; margin:20px 0 0; font-size:16px; padding:0; list-style:none; }
+.legend i, .tip i { display:inline-block; width:18px; height:3px; border-radius:2px; margin-right:8px; vertical-align:middle; }
+.s1 { background:var(--s1); } .s2 { background:var(--s2); }
+.legend span { color:var(--ink2); }
+.plot { position:relative; height:320px; margin-top:12px; border-radius:6px; }
+.plot svg { display:block; width:100%; height:100%; } .plot text { fill:var(--ink2); font-size:13px; font-variant-numeric:tabular-nums; }
+.tip { position:absolute; top:8px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font-size:14px; white-space:nowrap; pointer-events:none; }
+.tip div { color:var(--ink2); } .tip b { color:var(--ink); }
+.note { font-size:15px; color:var(--ink2); margin-top:12px; }
+section { padding:72px 0 0; }
+.split { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:40px 64px; align-items:start; }
+.split > div > p { color:var(--ink2); margin-top:16px; }
+table { width:100%; border-collapse:collapse; font-size:16px; }
+th, td { text-align:left; vertical-align:top; padding:13px 0; border-top:1px solid var(--line); }
+th { font-weight:600; width:38%; padding-right:20px; } td { color:var(--ink2); }
+tr:last-child > * { border-bottom:1px solid var(--line); }
+pre { background:var(--code); color:var(--codeink); border-radius:12px; padding:20px 22px; margin:0; overflow-x:auto; font:15px/1.8 "Cascadia Code",Consolas,ui-monospace,monospace; }
+pre .c { color:#93a0ad; }
+pre + p { margin-top:14px !important; }
+figure { margin:0; } figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; }
+figcaption { font-size:15px; color:var(--ink2); margin-top:12px; }
+ul.plain { margin:0; padding-left:20px; color:var(--ink2); } ul.plain li { margin-bottom:10px; max-width:62ch; } ul.plain b { color:var(--ink); }
+footer { margin-top:80px; border-top:1px solid var(--line); padding:24px 0 48px; color:var(--ink2); font-size:15px; }
+@media (max-width:760px) { .split { grid-template-columns:minmax(0,1fr); } section { padding-top:56px; } .hero { padding:24px 0 40px; } .panel { padding:20px 16px; } .plot { height:260px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>fpswhy</b><span><a href="#try">Install</a><a class="repo" href="https://github.com/">GitHub</a></span></nav>
+<main>
+<div class="hero">
+  <h1>What is holding back your FPS?</h1>
+  <p class="lead">fpswhy records your hardware while you play, then tells you in plain English: heat, a low power limit, full memory, the CPU, or nothing at all.</p>
+  <div class="actions"><a class="button" href="sample-report.html">See a sample report</a><a class="repo" href="https://github.com/">View the code</a></div>
+</div>
+
+<div class="panel">
+  <h2>Same laptop, same settings, 17% slower</h2>
+  <p>Two stress tests on an RTX 4060 laptop. Heat quietly took the GPU from 89&nbsp;W down to 50&nbsp;W in the first one, while its temperature never passed about 75&nbsp;°C.</p>
+  <ul class="legend">
+    <li><i class="s1"></i>Cooler run <span>226 FPS with CPU load</span></li>
+    <li><i class="s2"></i>Throttled run <span>187 FPS with CPU load</span></li>
+  </ul>
+  <div class="plot" tabindex="0" role="group" aria-label="GPU power in watts over 80 seconds. Use the left and right arrow keys to read values."></div>
+  <p class="note">GPU power in watts. FPS is from a synthetic test scene, not a game. The brief dip is the pause before CPU load is added. <a class="data" href="https://github.com/">Raw recordings</a></p>
+</div>
+
+<section class="split">
+  <div><h2>What it looks for</h2><p>Each finding comes with the numbers behind it and something to try. If your GPU is simply working flat out, it says so.</p></div>
+  <table>
+    <tr><th scope="row">Overheating</th><td>Heat makes the GPU leave power unused</td></tr>
+    <tr><th scope="row">Low power limit</th><td>The GPU is held well below its rated maximum</td></tr>
+    <tr><th scope="row">Playing on battery</th><td>Laptops cut GPU power when unplugged</td></tr>
+    <tr><th scope="row">Hardware slowdown</th><td>The hardware forces the GPU to slow, and heat is not why</td></tr>
+    <tr><th scope="row">Full video memory</th><td>A common cause of stutter</td></tr>
+    <tr><th scope="row">Full system memory</th><td>Background apps are taking up room</td></tr>
+    <tr><th scope="row">CPU limit</th><td>The GPU waits while one CPU core is overloaded</td></tr>
+  </table>
+</section>
+
+<section class="split">
+  <div><h2>A report you can check</h2><p>You get one HTML file that works offline. The answer comes first, then the charts, then every single reading.</p></div>
+  <figure><a href="sample-report.html"><img src="report.png" width="1200" height="800" alt="A fpswhy report. The headline reads: A low power limit is holding your GPU at 90 W."></a><figcaption>A report made from simulated example data.</figcaption></figure>
+</section>
+
+<section class="split" id="try">
+  <div><h2>Try it</h2><p>You need Python 3.10 or newer and an NVIDIA card. Start your game, run the command, then play normally.</p></div>
+  <div>
+<pre tabindex="0"><span class="c"># in the downloaded project folder</span>
+pip install .
+fpswhy record --seconds 120 --open
+
+<span class="c"># no NVIDIA card? use the simulated data</span>
+fpswhy report examples/low-power-limit.csv --open</pre>
+  </div>
+</section>
+
+<section class="split">
+  <h2>What it won't do</h2>
+  <ul class="plain">
+    <li><b>Boost your FPS.</b> It changes no settings and never touches the game.</li>
+    <li><b>Measure FPS.</b> Use your game's own counter next to it.</li>
+    <li><b>Prove a cause.</b> Findings are likely explanations. Change one thing, then record again.</li>
+    <li><b>Read AMD or Intel graphics cards.</b> The data comes from NVIDIA's driver.</li>
+  </ul>
+</section>
+</main>
+<footer>Open source under the MIT license.</footer>
+</div>
+<script>
+"use strict";
+// On GitHub Pages the address is <owner>.github.io/<repo>/, so the repo link needs no hard-coding.
+if (location.hostname.endsWith(".github.io")) {
+  const repo = `https://github.com/${location.hostname.split(".")[0]}/${location.pathname.split("/")[1]}`;
+  document.querySelectorAll("a.repo").forEach(a => a.href = repo);
+  document.querySelector("a.data").href = repo + "/tree/main/tests/data";
+}
+const runs = [[[1.01,91.3],[2.03,89.8],[3.01,90.0],[4.0,90.1],[5.01,90.8],[6.01,89.9],[7.0,90.0],[8.01,90.0],[9.01,90.0],[10.01,89.9],[11.01,89.9],[12.01,90.3],[13.01,89.9],[14.01,89.8],[15.0,89.2],[16.0,89.0],[17.01,89.4],[18.01,89.9],[19.01,89.9],[20.01,90.6],[21.01,90.5],[22.01,88.6],[23.01,89.3],[24.01,89.0],[25.01,88.8],[26.01,88.7],[27.03,89.2],[28.01,89.4],[29.01,89.1],[30.01,89.7],[31.0,86.4],[32.01,85.0],[33.0,87.8],[34.01,86.0],[35.03,87.0],[36.01,87.0],[37.01,86.8],[38.01,87.1],[39.0,84.9],[40.0,27.2],[41.01,26.7],[42.01,76.6],[43.01,75.1],[44.01,75.0],[45.0,74.9],[46.01,75.0],[47.01,74.9],[48.01,75.0],[49.01,75.0],[50.01,74.8],[51.0,75.0],[52.0,75.0],[53.01,75.0],[54.01,75.0],[55.01,75.0],[56.0,75.0],[57.01,75.0],[58.01,74.9],[59.01,74.9],[60.01,75.0],[61.01,74.9],[62.0,74.9],[63.01,75.0],[64.01,75.0],[65.01,74.9],[66.01,74.9],[67.01,74.9],[68.01,75.0],[69.01,75.0],[70.01,74.9],[71.01,74.9],[72.01,75.0],[73.0,74.9],[74.01,75.0],[75.01,75.0],[76.01,75.0],[77.01,74.9],[78.01,74.9],[79.01,75.0],[80.01,75.0],[81.01,75.0]],[[1.02,89.2],[2.02,90.4],[3.02,87.4],[4.02,87.3],[5.02,86.8],[6.03,87.4],[7.02,86.1],[8.02,83.2],[9.0,85.7],[10.02,81.1],[11.02,80.8],[12.02,82.8],[13.0,80.3],[14.02,79.5],[15.02,80.4],[16.02,84.5],[17.02,76.7],[18.02,76.6],[19.03,76.1],[20.02,77.7],[21.02,72.9],[22.02,72.1],[23.02,70.8],[24.0,70.4],[25.03,69.8],[26.02,72.5],[27.02,73.3],[28.02,72.1],[29.02,71.2],[30.02,70.5],[31.02,65.3],[32.0,64.6],[33.02,68.4],[34.03,66.2],[35.02,65.5],[36.02,65.4],[37.03,65.2],[38.02,65.2],[39.0,65.1],[40.0,27.3],[41.0,26.8],[42.02,55.3],[43.0,64.2],[44.02,64.2],[45.02,64.0],[46.02,63.8],[47.0,61.3],[48.0,62.2],[49.02,61.3],[50.0,61.9],[51.02,60.4],[52.02,61.0],[53.02,58.6],[54.02,58.0],[55.02,58.5],[56.02,57.4],[57.0,56.4],[58.0,56.1],[59.02,55.9],[60.02,56.2],[61.0,56.3],[62.02,56.1],[63.02,56.2],[64.02,56.1],[65.02,54.4],[66.02,55.5],[67.02,53.9],[68.02,54.4],[69.0,52.9],[70.0,54.2],[71.02,52.0],[72.0,52.3],[73.02,52.3],[74.02,51.5],[75.0,51.4],[76.02,52.2],[77.02,52.2],[78.03,51.3],[79.02,48.9],[80.02,50.3],[81.02,49.7]]]; // [seconds, watts] from tests/data
+const plot = document.querySelector(".plot"), NS = "http://www.w3.org/2000/svg", names = ["Cooler run", "Throttled run"];
+function add(parent, name, attributes, text) {
+  const node = document.createElementNS(NS, name);
+  for (const key in attributes) node.setAttribute(key, attributes[key]);
+  if (text !== undefined) node.textContent = text;
+  parent.append(node); return node;
+}
+function draw() {
+  const W = plot.clientWidth, H = plot.clientHeight, L = 48, R = 8, T = 14, B = 28;
+  if (!W) return;
+  plot.replaceChildren();
+  const x = t => L + t / 85 * (W - L - R), y = w => H - B - w / 100 * (H - T - B);
+  const svg = add(plot, "svg", { "aria-hidden": "true" });
+  for (const w of [0, 25, 50, 75, 100]) {
+    add(svg, "line", { x1: L, x2: W - R, y1: y(w), y2: y(w), stroke: w ? "var(--grid)" : "var(--line)" });
+    add(svg, "text", { x: L - 8, y: y(w) + 4, "text-anchor": "end" }, w + " W");
+  }
+  for (const t of [0, 20, 40, 60, 80]) add(svg, "text", { x: x(t), y: H - 6, "text-anchor": "middle" }, t + " s");
+  runs.forEach((run, i) => add(svg, "path", { d: "M" + run.map(([t, w]) => `${x(t).toFixed(1)},${y(w).toFixed(1)}`).join("L"), fill: "none", stroke: `var(--s${i + 1})`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  const hover = add(svg, "g", { visibility: "hidden" }), hair = add(hover, "line", { y1: T, y2: H - B, stroke: "var(--ink2)" });
+  const dots = runs.map((_, i) => add(hover, "circle", { r: 4.5, fill: `var(--s${i + 1})`, stroke: "var(--surface)", "stroke-width": 2 }));
+  const tip = document.createElement("div");
+  tip.className = "tip"; tip.hidden = true; tip.setAttribute("role", "status"); plot.append(tip);
+  const last = Math.min(...runs.map(run => run.length)) - 1;
+  function select(n) {
+    plot.selected = n = Math.max(0, Math.min(last, n));
+    const px = x(runs[0][n][0]), time = document.createElement("div");
+    time.textContent = Math.round(runs[0][n][0]) + " s"; tip.replaceChildren(time);
+    hair.setAttribute("x1", px); hair.setAttribute("x2", px);
+    runs.forEach((run, i) => {
+      dots[i].setAttribute("cx", x(run[n][0])); dots[i].setAttribute("cy", y(run[n][1]));
+      const row = document.createElement("div"), key = document.createElement("i"), value = document.createElement("b");
+      key.className = "s" + (i + 1); value.textContent = Math.round(run[n][1]) + " W"; row.append(key, value, " " + names[i]); tip.append(row);
+    });
+    hover.setAttribute("visibility", "visible"); tip.hidden = false;
+    tip.style.left = Math.max(0, px + 14 + tip.offsetWidth > W ? px - 14 - tip.offsetWidth : px + 14) + "px";
+    tip.style.top = H - B - tip.offsetHeight - 10 + "px";
+  }
+  const clear = () => { hover.setAttribute("visibility", "hidden"); tip.hidden = true; };
+  plot.onpointermove = e => { const px = e.clientX - plot.getBoundingClientRect().left; let best = 0; for (let n = 0; n <= last; n++) if (Math.abs(x(runs[0][n][0]) - px) < Math.abs(x(runs[0][best][0]) - px)) best = n; select(best); };
+  plot.onpointerleave = plot.onblur = clear;
+  plot.onfocus = () => { if (plot.matches(":focus-visible")) select(plot.selected || 0); };
+  plot.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); select((plot.selected || 0) + d); } };
+}
+new ResizeObserver(draw).observe(plot);
+</script>
+</body>
+</html>
